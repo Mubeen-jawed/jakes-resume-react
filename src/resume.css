@@ -1,0 +1,319 @@
+/*
+ * Jake's Resume layout in CSS: a port of the LaTeX template by Jake Gutierrez
+ * (https://github.com/jakegut/resume, MIT).
+ *
+ *   base 11pt, \small 10pt, \large 12pt, \Huge 24.9pt, baselineskip 1.2
+ *
+ * Fonts: Computer Modern Unicode (SIL Open Font License).
+ */
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("/fonts/cmunrm.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("/fonts/cmunbx.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("/fonts/cmunti.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("/fonts/cmunbi.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: block;
+}
+
+.resume-doc {
+  --r-base: 11pt;
+  --r-small: 10pt;
+  --r-large: 12pt;
+  --r-huge: 24.9pt;
+  --r-lh: 1.2;
+  --r-page-w: 8.5in;
+  --r-pad-x: 0.4in;
+  --r-pad-top: 0.35in;
+  --r-pad-bottom: 0.45in;
+  font-family:
+    "Computer Modern Serif", "Latin Modern Roman", "CMU Serif", Georgia,
+    "Times New Roman", Times, serif;
+  color: #000;
+  font-size: var(--r-base);
+  line-height: var(--r-lh);
+  font-feature-settings:
+    "liga" 1,
+    "kern" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: auto;
+  /* On screen the article is a real letter-width sheet with the print
+     margins baked in, so what you see is what prints. */
+  width: 100%;
+  max-width: var(--r-page-w);
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--r-pad-top) var(--r-pad-x) var(--r-pad-bottom);
+  box-sizing: border-box;
+}
+.resume-doc a {
+  color: #000;
+  text-decoration: none;
+}
+/* Every hyperlink in the template is underlined (\underline{\href{…}}). */
+.resume-doc a.ul,
+.resume-doc .resume-contact a,
+.resume-doc .resume-proj .r a,
+.resume-doc .resume-ach a {
+  text-decoration: underline;
+  text-underline-offset: 1.5pt;
+  text-decoration-thickness: 0.5pt;
+}
+
+/* ---------- Heading: \Huge \scshape name, \small contact line ---------- */
+.resume-name {
+  text-align: center;
+  font-size: var(--r-huge);
+  font-weight: 400;
+  font-variant: small-caps;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.05;
+  margin: 0 0 4pt;
+}
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 9pt; /* the "~" between items */
+  row-gap: 1pt;
+  font-size: var(--r-small);
+  line-height: 1.25;
+  color: #000;
+}
+.resume-contact .contents {
+  display: contents;
+}
+.resume-contact .ci {
+  display: inline-flex;
+  align-items: center;
+  gap: 4pt;
+  white-space: nowrap;
+}
+.resume-contact .ci svg {
+  width: 9pt;
+  height: 9pt;
+  flex-shrink: 0;
+  fill: currentColor;
+  transform: translateY(0.5pt);
+}
+/* Portfolio / website goes on its own centered line, like the reference. */
+.resume-contact .ci.website {
+  flex-basis: 100%;
+  justify-content: center;
+  margin-top: 1pt;
+}
+
+/* ---------- Sections: \large\bfseries\scshape + \titlerule ---------- */
+.resume-doc section {
+  margin-top: 8pt;
+}
+.resume-doc h2 {
+  font-size: var(--r-large);
+  font-weight: 700;
+  font-variant: small-caps;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.15;
+  margin: 0 0 3pt;
+  padding-bottom: 1.5pt;
+  border-bottom: 0.6pt solid #000;
+}
+
+/* ---------- \resumeSubheading: bold 11pt / bold small ; italic small / italic small ---------- */
+.resume-entry {
+  margin-top: 4pt;
+}
+.resume-entry:first-of-type {
+  margin-top: 2pt;
+}
+.resume-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+}
+.resume-row .l {
+  font-weight: 700;
+  font-size: var(--r-base);
+}
+.resume-row .r {
+  font-weight: 700;
+  font-size: var(--r-small);
+  white-space: nowrap;
+  color: #000;
+}
+.resume-row.sub {
+  margin-top: 0;
+}
+.resume-row.sub .l,
+.resume-row.sub .r {
+  font-weight: 400;
+  font-size: var(--r-small);
+  font-style: italic;
+  color: #000;
+}
+
+/* ---------- \resumeItem bullets: \small, tiny bullet, tight ---------- */
+.resume-doc ul.bul {
+  list-style: none;
+  margin: 1pt 0 0;
+  padding: 0 0 0 22pt;
+}
+.resume-doc ul.bul li {
+  position: relative;
+  padding-left: 9pt;
+  margin-bottom: 1pt;
+  font-size: var(--r-small);
+  line-height: 1.22;
+  text-align: left;
+}
+.resume-doc ul.bul li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 7.5pt; /* \tiny$\bullet$ */
+  line-height: 1.6;
+}
+
+/* ---------- \resumeProjectHeading: bold underlined name | italic tech ... bold Link ---------- */
+.resume-proj {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  margin-top: 4pt;
+  font-size: var(--r-small);
+}
+.resume-proj .name {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 1.5pt;
+  text-decoration-thickness: 0.6pt;
+}
+.resume-proj .tech {
+  font-style: italic;
+}
+.resume-proj .r {
+  font-weight: 700;
+  font-size: var(--r-small);
+  white-space: nowrap;
+  color: #000;
+}
+
+/* ---------- Achievements & Technical Skills: \small itemize, leftmargin 0.15in ---------- */
+.resume-list {
+  padding-left: 0.15in;
+  font-size: var(--r-small);
+  line-height: 1.22;
+  margin-top: 2pt;
+}
+.resume-list p {
+  margin: 0 0 1.5pt;
+}
+.resume-list .resume-ach {
+  margin-bottom: 2.5pt;
+}
+
+/* ---------- Auto-fit levels (see useOnePageFit) ----------
+   Level 1: tighter leading/spacing. Level 2: −0.5pt type. Level 3: −1pt type.
+   Applied only when the sheet would overflow Letter; page margins never change
+   so screen measurement and @page print margins stay in sync. */
+.resume-doc[data-fit="1"],
+.resume-doc[data-fit="2"],
+.resume-doc[data-fit="3"] {
+  --r-lh: 1.15;
+}
+.resume-doc[data-fit="1"] section,
+.resume-doc[data-fit="2"] section,
+.resume-doc[data-fit="3"] section {
+  margin-top: 6pt;
+}
+.resume-doc[data-fit="1"] .resume-entry,
+.resume-doc[data-fit="2"] .resume-entry,
+.resume-doc[data-fit="3"] .resume-entry {
+  margin-top: 3pt;
+}
+.resume-doc[data-fit="1"] ul.bul li,
+.resume-doc[data-fit="2"] ul.bul li,
+.resume-doc[data-fit="3"] ul.bul li {
+  line-height: 1.16;
+  margin-bottom: 0.5pt;
+}
+.resume-doc[data-fit="2"],
+.resume-doc[data-fit="3"] {
+  --r-small: 9.5pt;
+  --r-base: 10.5pt;
+  --r-large: 11.5pt;
+}
+.resume-doc[data-fit="3"] {
+  --r-small: 9pt;
+  --r-base: 10pt;
+  --r-large: 11pt;
+  --r-huge: 23pt;
+}
+.resume-doc[data-fit="3"] section {
+  margin-top: 5pt;
+}
+
+/* ---------- On-screen preview chrome (not printed) ---------- */
+.resume-sheet {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Print: only the resume, on a real Letter page ---------- */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.35in 0.4in 0.45in;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .print-hide {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  #resume-doc {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    color: #000 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .resume-doc section,
+  .resume-entry {
+    break-inside: avoid;
+  }
+}

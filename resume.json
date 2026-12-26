@@ -1,0 +1,143 @@
+{
+  "name": "Jordan Lee",
+  "contact": {
+    "phone": "+1 555 0100",
+    "email": "jordan@example.com",
+    "linkedin": "linkedin.com/in/your-name",
+    "github": "github.com/your-name",
+    "website": "example.com"
+  },
+  "education": [
+    {
+      "major": "Computer Science",
+      "degree": "Bachelor of Science",
+      "endDate": "2021",
+      "location": "Austin, TX",
+      "startDate": "2017",
+      "institution": "University of Texas at Austin"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Brightwave Analytics",
+      "role": "Full Stack Engineer",
+      "startDate": "Mar 2023",
+      "endDate": "Present",
+      "location": "Austin, TX",
+      "bullets": [
+        "Owned the customer-facing dashboard, rebuilding the reporting query layer in Next.js and Node.js with PostgreSQL, cutting p95 load time from 4.2s to 900ms for 12,000 monthly active users.",
+        "Added Redis caching on the three heaviest API endpoints, reducing database CPU usage by approximately 40%.",
+        "Set up the CI pipeline using GitHub Actions, reducing test suite execution from 20 minutes to 6 minutes while mentoring two junior engineers and leading PR reviews."
+      ]
+    },
+    {
+      "company": "Corvo Retail",
+      "role": "Software Engineer",
+      "startDate": "Jun 2021",
+      "endDate": "Feb 2023",
+      "location": "Remote",
+      "bullets": [
+        "Built the inventory sync service in Node.js that reconciles about 80,000 SKUs nightly across five warehouse APIs, replacing a manual CSV process that consumed three hours daily.",
+        "Developed a React admin panel used by approximately 150 store managers.",
+        "Migrated the primary MongoDB collection to PostgreSQL over four months with zero downtime."
+      ]
+    },
+    {
+      "company": "Corvo Retail",
+      "role": "Software Engineering Intern",
+      "startDate": "Jan 2021",
+      "endDate": "May 2021",
+      "location": "Remote",
+      "bullets": [
+        "Built internal tooling in Python for the data team, automating a weekly report that previously required six hours of manual assembly."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Tallyhat - Self-hosted expense splitter for shared houses",
+      "tech": "Next.js, Prisma, PostgreSQL, Fly.io",
+      "github": "github.com/your-name/tallyhat",
+      "liveDemo": "example.com",
+      "bullets": [
+        "Developed Tallyhat, a self-hosted expense splitter using Next.js and Prisma with PostgreSQL, serving approximately 400 monthly active users.",
+        "Deployed the application on Fly.io and earned 220 GitHub stars."
+      ]
+    },
+    {
+      "name": "queue-lite - Durable job queue for Node backed by Postgres",
+      "tech": "Node.js, PostgreSQL",
+      "github": "github.com/your-name/queue-lite",
+      "bullets": [
+        "Created queue-lite, a lightweight durable job queue for Node.js backed by PostgreSQL, eliminating the need for Redis.",
+        "Achieved approximately 30,000 npm downloads to date and merged over 40 community pull requests as project maintainer."
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "AWS Certified Solutions Architect – Associate",
+      "description": "Earned in 2024."
+    },
+    {
+      "title": "1st Place, ATX Civic Hack 2022",
+      "description": "Built a bus-delay tracker for three city routes."
+    },
+    {
+      "title": "UT Austin Dean's List",
+      "description": "Four semesters."
+    }
+  ],
+  "skills": [
+    {
+      "label": "Languages",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Python"
+      ]
+    },
+    {
+      "label": "Frameworks & Libraries",
+      "items": [
+        "React",
+        "Next.js",
+        "Node.js",
+        "Express.js",
+        "Prisma"
+      ]
+    },
+    {
+      "label": "Databases",
+      "items": [
+        "PostgreSQL",
+        "MongoDB",
+        "Redis"
+      ]
+    },
+    {
+      "label": "Cloud & DevOps",
+      "items": [
+        "AWS",
+        "Docker",
+        "GitHub Actions",
+        "Fly.io"
+      ]
+    },
+    {
+      "label": "Developer Tools",
+      "items": [
+        "Git",
+        "Jest",
+        "Playwright"
+      ]
+    }
+  ],
+  "sectionOrder": [
+    "education",
+    "experience",
+    "projects",
+    "achievements",
+    "skills"
+  ]
+}
